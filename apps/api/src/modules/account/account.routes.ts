@@ -1,3 +1,4 @@
+import { routeParam } from "../../utils/route-param";
 import { Router } from "express";
 import { z } from "zod";
 import { prisma } from "../../lib/prisma";
@@ -38,7 +39,7 @@ router.post("/addresses", validate(addressSchema), asyncHandler(async (req, res)
   res.status(201).json({ success: true, data: address });
 }));
 router.patch("/addresses/:id", validate(z.object({ id: z.string().cuid() }), "params"), validate(addressSchema.partial()), asyncHandler(async (req, res) => {
-  const existing = await prisma.address.findFirst({ where: { id: req.params.id, userId: req.user!.id } });
+  const existing = await prisma.address.findFirst({ where: { id: routeParam(req, "id"), userId: req.user!.id } });
   if (!existing) throw notFound("Address not found");
   const address = await prisma.$transaction(async (tx) => {
     if (req.body.isDefault) await tx.address.updateMany({ where: { userId: req.user!.id }, data: { isDefault: false } });
@@ -47,7 +48,7 @@ router.patch("/addresses/:id", validate(z.object({ id: z.string().cuid() }), "pa
   res.json({ success: true, data: address });
 }));
 router.delete("/addresses/:id", validate(z.object({ id: z.string().cuid() }), "params"), asyncHandler(async (req, res) => {
-  const result = await prisma.address.deleteMany({ where: { id: req.params.id, userId: req.user!.id } });
+  const result = await prisma.address.deleteMany({ where: { id: routeParam(req, "id"), userId: req.user!.id } });
   if (!result.count) throw notFound("Address not found");
   res.json({ success: true });
 }));
@@ -70,7 +71,7 @@ router.get("/notifications", asyncHandler(async (req, res) => {
   res.json({ success: true, data: items });
 }));
 router.patch("/notifications/:id/read", validate(z.object({ id: z.string().cuid() }), "params"), asyncHandler(async (req, res) => {
-  await prisma.notification.updateMany({ where: { id: req.params.id, userId: req.user!.id }, data: { readAt: new Date() } });
+  await prisma.notification.updateMany({ where: { id: routeParam(req, "id"), userId: req.user!.id }, data: { readAt: new Date() } });
   res.json({ success: true });
 }));
 export default router;
