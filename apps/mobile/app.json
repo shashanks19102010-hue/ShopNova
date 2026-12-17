@@ -1,0 +1,9 @@
+{
+  "expo": {
+    "name": "SuperNova", "slug": "supernova-commerce", "scheme": "supernova", "version": "1.0.0",
+    "orientation": "portrait", "userInterfaceStyle": "automatic", "newArchEnabled": true,
+    "ios": { "supportsTablet": true, "bundleIdentifier": "com.supernova.commerce" },
+    "android": { "package": "com.supernova.commerce", "adaptiveIcon": { "backgroundColor": "#F5F8FF" } },
+    "plugins": ["expo-secure-store"], "experiments": { "typedRoutes": false }
+  }
+}

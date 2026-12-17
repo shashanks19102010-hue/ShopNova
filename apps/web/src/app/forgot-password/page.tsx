@@ -1,0 +1,6 @@
+"use client";
+import { useState } from "react";
+import { apiFetch } from "@/lib/api";
+import { Button } from "@/components/ui/button";
+import { toast } from "sonner";
+export default function ForgotPasswordPage(){const [email,setEmail]=useState("");const [done,setDone]=useState(false);async function submit(e:React.FormEvent){e.preventDefault();try{await apiFetch("/auth/forgot-password",{method:"POST",auth:false,body:JSON.stringify({email})});setDone(true);}catch(e){toast.error(e instanceof Error?e.message:"Unable to process request");}}return <div className="container-shell flex min-h-[60vh] items-center justify-center py-12"><form onSubmit={submit} className="w-full max-w-md rounded-2xl border border-slate-100 bg-white p-7 shadow-card"><p className="eyebrow">Account recovery</p><h1 className="mt-2 text-2xl font-black">Reset your password</h1>{done?<p className="mt-4 rounded-xl bg-emerald-50 p-4 text-sm leading-6 text-emerald-700">If the account exists, a reset link has been sent to your email address.</p>:<><p className="mt-2 text-sm text-slate-500">Enter the email address linked to your SuperNova account.</p><input required type="email" value={email} onChange={e=>setEmail(e.target.value)} className="form-input mt-5" placeholder="you@example.com"/><Button className="mt-4 w-full">Send reset link</Button></>}</form></div>}

@@ -1,0 +1,17 @@
+{
+  "name":"supernova-commerce","version":"1.0.0","private":true,
+  "description":"Full-stack commerce platform: Next.js storefront, Express API, PostgreSQL/Prisma, Redis and Expo app.",
+  "workspaces":["apps/*","packages/*"],
+  "scripts":{
+    "dev":"npm run build --workspace @supernova/shared && concurrently -k -n API,WEB -c cyan,magenta \"npm run dev --workspace @supernova/api\" \"npm run dev --workspace @supernova/web\"",
+    "dev:api":"npm run build --workspace @supernova/shared && npm run dev --workspace @supernova/api",
+    "dev:web":"npm run build --workspace @supernova/shared && npm run dev --workspace @supernova/web",
+    "dev:mobile":"npm run start --workspace @supernova/mobile",
+    "build":"npm run build --workspace @supernova/shared && npm run build --workspace @supernova/api && npm run build --workspace @supernova/web",
+    "typecheck":"npm run typecheck --workspace @supernova/shared && npm run typecheck --workspace @supernova/api && npm run typecheck --workspace @supernova/web && npm run typecheck --workspace @supernova/mobile",
+    "test":"npm run build --workspace @supernova/shared && npm run test --workspace @supernova/api && npm run test --workspace @supernova/web && npm run test --workspace @supernova/mobile",
+    "test:e2e":"npm run build --workspace @supernova/shared && npm run test:e2e --workspace @supernova/web",
+    "db:generate":"npm run db:generate --workspace @supernova/api","db:migrate":"npm run db:migrate --workspace @supernova/api","db:seed":"npm run db:seed --workspace @supernova/api","db:studio":"npm run db:studio --workspace @supernova/api","format":"prettier --write .","db:expire-orders":"npm run jobs:expire-orders --workspace @supernova/api"
+  },
+  "devDependencies":{"concurrently":"^9.1.2","dotenv":"^16.4.7","prettier":"^3.5.3","typescript":"^5.8.3"},"engines":{"node":">=22.13.0"}
+}

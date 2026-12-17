@@ -1,0 +1,12 @@
+import { Router } from "express";
+import { productsController } from "./products.controller";
+import { asyncHandler } from "../../utils/async-handler";
+import { validate } from "../../middleware/validate";
+import { productQuerySchema } from "@supernova/shared";
+import { optionalAuthenticate } from "../../middleware/auth";
+const router = Router();
+router.get("/", validate(productQuerySchema, "query"), asyncHandler(productsController.list));
+router.get("/search/suggestions", asyncHandler(productsController.suggestions));
+router.get("/:slug/related", asyncHandler(productsController.related));
+router.get("/:slug", optionalAuthenticate, asyncHandler(productsController.detail));
+export default router;

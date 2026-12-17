@@ -1,0 +1,2 @@
+import { ProductCard } from "@/components/store/product-card";import type { Product } from "@/lib/catalog";
+export function ProductGrid({items,priorityFirst=false}:{items:Product[];priorityFirst?:boolean}){return <div className="grid grid-cols-2 gap-x-4 gap-y-8 sm:grid-cols-3 lg:grid-cols-4">{items.map((product,index)=><ProductCard key={product.id} product={product} priority={priorityFirst&&index===0}/>)}</div>;}

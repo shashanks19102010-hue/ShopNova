@@ -1,0 +1,15 @@
+import { Router } from "express";
+import { cartController } from "./cart.controller";
+import { authenticate } from "../../middleware/auth";
+import { validate } from "../../middleware/validate";
+import { asyncHandler } from "../../utils/async-handler";
+import { addCartItemSchema, updateCartItemSchema } from "@supernova/shared";
+import { z } from "zod";
+const router = Router();
+router.use(authenticate);
+router.get("/", asyncHandler(cartController.get));
+router.post("/items", validate(addCartItemSchema), asyncHandler(cartController.add));
+router.patch("/items/:itemId", validate(z.object({ itemId: z.string().cuid() }), "params"), validate(updateCartItemSchema), asyncHandler(cartController.update));
+router.delete("/items/:itemId", validate(z.object({ itemId: z.string().cuid() }), "params"), asyncHandler(cartController.remove));
+router.delete("/", asyncHandler(cartController.clear));
+export default router;

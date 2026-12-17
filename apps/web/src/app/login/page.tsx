@@ -1,0 +1,6 @@
+import Link from "next/link";
+import type { Metadata } from "next";
+import { AuthForm } from "@/components/store/auth-form";
+import { Sparkles } from "lucide-react";
+export const metadata: Metadata = { title: "Sign in" };
+export default function LoginPage() { return <div className="container-shell grid min-h-[68vh] items-center py-12 lg:grid-cols-2"><div className="hidden rounded-[2rem] bg-[#eaf3ff] p-12 lg:block"><Sparkles className="text-brand-600" size={28}/><p className="mt-10 text-xs font-bold uppercase tracking-[.2em] text-brand-700">Your everyday edit</p><h1 className="mt-4 max-w-md text-5xl font-black leading-[1.05] tracking-tight text-slate-950">Good to see you again.</h1><p className="mt-5 max-w-sm text-sm leading-7 text-slate-600">Pick up where you left off and find something that makes your day a little better.</p></div><div className="mx-auto w-full max-w-md lg:px-10"><p className="eyebrow">Welcome back</p><h2 className="mt-2 text-3xl font-black text-slate-950">Sign in to SuperNova</h2><p className="mt-2 text-sm text-slate-500">Your bag and saved picks are waiting.</p><div className="mt-8"><AuthForm mode="login"/></div><p className="mt-6 text-center text-sm text-slate-500">New to SuperNova? <Link href="/signup" className="font-bold text-brand-600">Create an account</Link></p></div></div>; }

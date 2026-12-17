@@ -1,0 +1,11 @@
+"use client";
+import Link from "next/link";
+import { useEffect, useState } from "react";
+import { Package, ArrowRight } from "lucide-react";
+import { apiFetch } from "@/lib/api"; import { formatPrice } from "@/lib/catalog"; import { Button } from "@/components/ui/button";
+type Order = { id:string; orderNumber:string; status:string; total:string|number; createdAt:string; items:Array<{productName:string;quantity:number}> };
+export default function OrdersPage() {
+ const [orders,setOrders]=useState<Order[]>([]);const [loading,setLoading]=useState(true);
+ useEffect(()=>{apiFetch<Order[]>("/orders").then(setOrders).catch(()=>setOrders([])).finally(()=>setLoading(false));},[]);
+ return <div className="container-shell py-12"><p className="eyebrow">Your purchases</p><h1 className="mt-2 text-3xl font-black text-slate-950">Your orders</h1>{loading?<div className="mt-8 h-40 animate-pulse rounded-2xl bg-slate-100"/>:orders.length?<div className="mt-8 space-y-3">{orders.map(order=><Link key={order.id} href={`/orders/${order.id}`} className="flex flex-col gap-4 rounded-2xl border border-slate-100 bg-white p-5 shadow-card transition hover:border-brand-100 sm:flex-row sm:items-center sm:justify-between"><div className="flex items-center gap-3"><span className="flex h-11 w-11 items-center justify-center rounded-xl bg-brand-50 text-brand-600"><Package/></span><div><p className="text-sm font-bold text-slate-900">{order.orderNumber}</p><p className="mt-1 text-xs text-slate-400">{new Date(order.createdAt).toLocaleDateString("en-IN")} · {order.items.length} line items</p></div></div><div className="flex items-center justify-between gap-5"><div><p className="text-xs font-bold uppercase tracking-wide text-emerald-600">{order.status.replaceAll("_"," ")}</p><p className="mt-1 font-black text-slate-900">{formatPrice(Number(order.total))}</p></div><ArrowRight className="text-slate-300" size={18}/></div></Link>)}</div>:<div className="mt-8 rounded-2xl border border-dashed border-slate-200 py-16 text-center"><Package className="mx-auto text-slate-300" size={30}/><h2 className="mt-3 font-bold text-slate-900">No orders just yet.</h2><p className="mt-1 text-sm text-slate-500">Your next great find is waiting.</p><Link href="/products"><Button className="mt-5">Explore products</Button></Link></div>}</div>;
+}

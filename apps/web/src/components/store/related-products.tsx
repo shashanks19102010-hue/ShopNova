@@ -1,0 +1,2 @@
+import {ProductGrid} from "@/components/store/product-grid";import {SectionHeading} from "@/components/ui/section-heading";import {products,type Product} from "@/lib/catalog";
+export function RelatedProducts({product}:{product:Product}){const rows=products.filter(p=>p.category===product.category&&p.id!==product.id).slice(0,4);if(!rows.length)return null;return <section className="mt-14 border-t border-slate-100 pt-10"><SectionHeading eyebrow="You may also like" title="More to explore" href="/products"/><ProductGrid items={rows}/></section>;}

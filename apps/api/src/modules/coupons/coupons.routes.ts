@@ -1,0 +1,21 @@
+import { Router } from "express";
+import { z } from "zod";
+import { Prisma } from "@prisma/client";
+import { prisma } from "../../lib/prisma";
+import { authenticate } from "../../middleware/auth";
+import { validate } from "../../middleware/validate";
+import { asyncHandler } from "../../utils/async-handler";
+import { badRequest } from "../../utils/errors";
+const router = Router();
+router.post("/validate", authenticate, validate(z.object({ code: z.string().trim().min(3).max(40), subtotal: z.number().nonnegative() })), asyncHandler(async (req, res) => {
+  const code = req.body.code.toUpperCase();
+  const coupon = await prisma.coupon.findFirst({ where: { code, isActive: true, startsAt: { lte: new Date() }, expiresAt: { gt: new Date() } } });
+  if (!coupon || req.body.subtotal < Number(coupon.minOrderAmount)) throw badRequest("Coupon is invalid or does not meet the minimum order value");
+  if (coupon.usageLimit !== null && coupon.usedCount >= coupon.usageLimit) throw badRequest("Coupon usage limit has been reached");
+  if (await prisma.couponRedemption.count({ where: { couponId: coupon.id, userId: req.user!.id } }) >= coupon.perUserLimit) throw badRequest("You have already used this coupon");
+  let discount = coupon.discountType === "FIXED" ? Number(coupon.discountValue) : req.body.subtotal * Number(coupon.discountValue) / 100;
+  if (coupon.maxDiscount && discount > Number(coupon.maxDiscount)) discount = Number(coupon.maxDiscount);
+  discount = Math.min(discount, req.body.subtotal);
+  res.json({ success: true, data: { code, discount: Number(new Prisma.Decimal(discount).toFixed(2)), totalAfterDiscount: req.body.subtotal - discount } });
+}));
+export default router;

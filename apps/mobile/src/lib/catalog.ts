@@ -1,0 +1,13 @@
+export type Product = { id: string; title: string; slug: string; description: string; price: number; compareAtPrice: number; ratingAverage: number; reviewCount: number; stock: number; image: string; category: string; brand: string; };
+export const fallbackProducts: Product[] = [
+  { id: "demo-audio", title: "Studio wireless headphones", slug: "studio-wireless-headphones", description: "Comfortable wireless audio with a balanced sound profile and long battery life.", price: 2499, compareAtPrice: 3999, ratingAverage: 4.6, reviewCount: 328, stock: 24, image: "https://images.unsplash.com/photo-1509347528160-9a9e33742cdb?w=900", category: "Electronics", brand: "NovaSound" },
+  { id: "demo-watch", title: "Minimal everyday watch", slug: "minimal-everyday-watch", description: "A clean everyday timepiece with a timeless design.", price: 1899, compareAtPrice: 2999, ratingAverage: 4.4, reviewCount: 214, stock: 18, image: "https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=900", category: "Fashion", brand: "Aurelia" },
+  { id: "demo-bag", title: "Everyday canvas backpack", slug: "everyday-canvas-backpack", description: "A practical carry-all with a roomy main compartment and durable canvas.", price: 1299, compareAtPrice: 1799, ratingAverage: 4.5, reviewCount: 189, stock: 31, image: "https://images.unsplash.com/photo-1553062407-98eeb64c6a62?w=900", category: "Fashion", brand: "Northline" },
+  { id: "demo-lamp", title: "Warm ambient table lamp", slug: "warm-ambient-table-lamp", description: "Soft ambient lighting for a calmer desk or bedside space.", price: 999, compareAtPrice: 1499, ratingAverage: 4.3, reviewCount: 96, stock: 14, image: "https://images.unsplash.com/photo-1507473885765-e6ed057f782c?w=900", category: "Home", brand: "Forma" },
+];
+export const categories = ["Electronics", "Fashion", "Home", "Beauty", "Sports", "Books"];
+export const formatPrice = (price: number) => `₹${Math.round(price).toLocaleString("en-IN")}`;
+export function normaliseProduct(raw: Record<string, unknown>): Product {
+  const images = raw.images as Array<{ url?: string }> | undefined; const category = raw.category as { name?: string } | undefined; const brand = raw.brand as { name?: string } | undefined;
+  return { id: String(raw.id), title: String(raw.title), slug: String(raw.slug), description: String(raw.description ?? ""), price: Number(raw.price), compareAtPrice: Number(raw.compareAtPrice ?? raw.price), ratingAverage: Number(raw.ratingAverage ?? 0), reviewCount: Number(raw.reviewCount ?? 0), stock: Number(raw.stock ?? 0), image: String(images?.[0]?.url ?? fallbackProducts[0]!.image), category: String(category?.name ?? "Collection"), brand: String(brand?.name ?? "SuperNova") };
+}
