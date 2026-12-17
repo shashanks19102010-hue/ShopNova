@@ -99,7 +99,7 @@ export const ordersService = {
     return prisma.$transaction(async (tx) => {
       const order = await tx.order.findFirst({ where: { id, userId }, include: { items: true, couponRedemption: true } });
       if (!order) throw notFound("Order not found");
-      if (![OrderStatus.PENDING, OrderStatus.CONFIRMED].includes(order.status)) throw badRequest("This order can no longer be cancelled");
+      if (order.status !== OrderStatus.PENDING && order.status !== OrderStatus.CONFIRMED) throw badRequest("This order can no longer be cancelled");
       const claimed = await tx.order.updateMany({
         where: { id: order.id, userId, status: { in: [OrderStatus.PENDING, OrderStatus.CONFIRMED] } },
         data: { status: OrderStatus.CANCELLED, cancelledAt: new Date(), ...(order.paymentStatus === PaymentStatus.PAID ? { paymentStatus: PaymentStatus.REFUND_PENDING } : {}) },
