@@ -43,7 +43,7 @@ export const paymentsService = {
       if (!env.STRIPE_WEBHOOK_SECRET) return false;
       const parts = signature.split(",").map((part) => part.trim().split("="));
       const timestamp = parts.find(([key]) => key === "t")?.[1];
-      const signatures = parts.filter(([key]) => key === "v1").map(([, value]) => value).filter(Boolean);
+      const signatures = parts.filter(([key]) => key === "v1").map(([, value]) => value).filter((value): value is string => typeof value === "string" && value.length > 0);
       if (!timestamp || !/^\d+$/.test(timestamp) || !signatures.length || Math.abs(Math.floor(Date.now() / 1000) - Number(timestamp)) > 300) return false;
       expected = crypto.createHmac("sha256", env.STRIPE_WEBHOOK_SECRET).update(`${timestamp}.${rawBody.toString("utf8")}`).digest("hex");
       const expectedBytes = Buffer.from(expected, "hex");
