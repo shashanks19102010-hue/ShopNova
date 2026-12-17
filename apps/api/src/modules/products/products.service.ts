@@ -16,11 +16,12 @@ export const productsService = {
     if (query.minPrice !== undefined || query.maxPrice !== undefined) where.price = { ...(query.minPrice !== undefined ? { gte: new Prisma.Decimal(query.minPrice) } : {}), ...(query.maxPrice !== undefined ? { lte: new Prisma.Decimal(query.maxPrice) } : {}) };
     if (query.minRating !== undefined) where.ratingAverage = { gte: new Prisma.Decimal(query.minRating) };
     if (query.minDiscount !== undefined) where.discountPct = { gte: query.minDiscount };
-    const orderBy: Prisma.ProductOrderByWithRelationInput[] = {
+    const orderByMap: Record<ProductQuery["sort"], Prisma.ProductOrderByWithRelationInput[]> = {
       "price-asc": [{ price: "asc" }, { createdAt: "desc" }], "price-desc": [{ price: "desc" }, { createdAt: "desc" }],
       newest: [{ publishedAt: "desc" }, { createdAt: "desc" }], popular: [{ reviewCount: "desc" }, { ratingAverage: "desc" }],
       rating: [{ ratingAverage: "desc" }, { reviewCount: "desc" }], relevance: [{ isFeatured: "desc" }, { publishedAt: "desc" }],
-    }[query.sort];
+    };
+    const orderBy = orderByMap[query.sort];
     const skip = (query.page - 1) * query.limit;
     const [items, total] = await prisma.$transaction([prisma.product.findMany({ where, select: productCard, orderBy, skip, take: query.limit }), prisma.product.count({ where })]);
     const response = { items, pagination: { page: query.page, limit: query.limit, total, pages: Math.ceil(total / query.limit), hasNextPage: skip + items.length < total } };
