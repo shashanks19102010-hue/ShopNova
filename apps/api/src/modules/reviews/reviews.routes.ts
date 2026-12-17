@@ -1,3 +1,4 @@
+import { routeParam } from "../../utils/route-param";
 import { Router } from "express";
 import { prisma } from "../../lib/prisma";
 import { authenticate } from "../../middleware/auth";
@@ -7,7 +8,7 @@ import { reviewSchema } from "@supernova/shared";
 import { badRequest, notFound } from "../../utils/errors";
 const router = Router();
 router.get("/product/:slug", asyncHandler(async (req, res) => {
-  const product = await prisma.product.findUnique({ where: { slug: req.params.slug }, select: { id: true } });
+  const product = await prisma.product.findUnique({ where: { slug: routeParam(req, "slug") }, select: { id: true } });
   if (!product) throw notFound("Product not found");
   const reviews = await prisma.review.findMany({ where: { productId: product.id, isPublished: true }, include: { user: { select: { name: true } } }, orderBy: { createdAt: "desc" }, take: 30 });
   res.json({ success: true, data: reviews });
