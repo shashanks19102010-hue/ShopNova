@@ -1,3 +1,4 @@
+import { routeParam } from "../../utils/route-param";
 import { Router } from "express";
 import { z } from "zod";
 import { checkoutSchema } from "@supernova/shared";
@@ -14,7 +15,7 @@ router.get("/", asyncHandler(ordersController.list));
 router.get("/:id", validate(z.object({ id: z.string().cuid() }), "params"), asyncHandler(ordersController.get));
 router.post("/:id/cancel", validate(z.object({ id: z.string().cuid() }), "params"), asyncHandler(ordersController.cancel));
 router.post("/:id/return", validate(z.object({ id: z.string().cuid() }), "params"), validate(z.object({ reason: z.string().trim().min(10).max(1000) })), asyncHandler(async (req, res) => {
-  const order = await prisma.order.findFirst({ where: { id: req.params.id, userId: req.user!.id }, include: { returnRequest: true } });
+  const order = await prisma.order.findFirst({ where: { id: routeParam(req, "id"), userId: req.user!.id }, include: { returnRequest: true } });
   if (!order) throw notFound("Order not found");
   if (order.status !== "DELIVERED" || !order.deliveredAt || Date.now() - order.deliveredAt.getTime() > 7 * 24 * 60 * 60 * 1000) throw badRequest("Return requests are available for seven days after delivery");
   if (order.returnRequest) throw badRequest("A return request already exists for this order");
