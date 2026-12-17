@@ -1,14 +1,14 @@
 name: Shop Nova CI
 
 on:
-  # Cancel superseded runs so only the newest commit is validated per branch.
-concurrency:
-  group: shop-nova-ci-${{ github.ref }}
-  cancel-in-progress: true
-
   push:
     branches: [main, develop]
   pull_request:
+
+# Cancel superseded runs so only the newest commit is validated per branch.
+concurrency:
+  group: shop-nova-ci-${{ github.ref }}
+  cancel-in-progress: true
 
 jobs:
   quality:
