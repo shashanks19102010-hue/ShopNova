@@ -1,3 +1,4 @@
+import { routeParam } from "../../utils/route-param";
 import { Router } from "express";
 import crypto from "node:crypto";
 import { z } from "zod";
@@ -47,12 +48,12 @@ router.post("/products", validate(productInput), asyncHandler(async (req, res) =
 }));
 router.patch("/products/:id", validate(z.object({ id: z.string().cuid() }), "params"), validate(productInput.partial()), asyncHandler(async (req, res) => {
   const { imageUrls, price, compareAtPrice, ...input } = req.body as z.infer<typeof productInput>;
-  const product = await prisma.product.update({ where: { id: req.params.id }, data: { ...input, ...(price !== undefined ? { price: new Prisma.Decimal(price) } : {}), ...(compareAtPrice !== undefined ? { compareAtPrice: new Prisma.Decimal(compareAtPrice) } : {}) } });
+  const product = await prisma.product.update({ where: { id: routeParam(req, "id") }, data: { ...input, ...(price !== undefined ? { price: new Prisma.Decimal(price) } : {}), ...(compareAtPrice !== undefined ? { compareAtPrice: new Prisma.Decimal(compareAtPrice) } : {}) } });
   if (imageUrls) { await prisma.productImage.deleteMany({ where: { productId: product.id } }); await prisma.productImage.createMany({ data: imageUrls.map((url, index) => ({ productId: product.id, url, sortOrder: index, isPrimary: index === 0 })) }); }
   res.json({ success: true, data: product });
 }));
 router.delete("/products/:id", validate(z.object({ id: z.string().cuid() }), "params"), asyncHandler(async (req, res) => {
-  const result = await prisma.product.updateMany({ where: { id: req.params.id }, data: { isActive: false } });
+  const result = await prisma.product.updateMany({ where: { id: routeParam(req, "id") }, data: { isActive: false } });
   if (!result.count) throw notFound("Product not found");
   res.json({ success: true });
 }));
@@ -61,7 +62,7 @@ router.get("/payments/refunds", asyncHandler(async (_req, res) => {
   res.json({ success: true, data: refunds });
 }));
 router.patch("/payments/:id/refund", validate(z.object({ id: z.string().cuid() }), "params"), validate(z.object({ providerRefundId: z.string().trim().min(3).max(160) })), asyncHandler(async (req, res) => {
-  const payment = await prisma.payment.findUnique({ where: { id: req.params.id }, include: { order: true } });
+  const payment = await prisma.payment.findUnique({ where: { id: routeParam(req, "id") }, include: { order: true } });
   if (!payment || payment.refundStatus !== "PENDING") throw notFound("Pending refund record not found");
   const updated = await prisma.$transaction(async (tx) => {
     const result = await tx.payment.update({ where: { id: payment.id }, data: { status: "REFUNDED", refundStatus: "PROCESSED", refundProviderId: req.body.providerRefundId } });
@@ -76,7 +77,7 @@ router.get("/orders", asyncHandler(async (_req, res) => {
   res.json({ success: true, data: orders });
 }));
 router.patch("/orders/:id/status", validate(z.object({ id: z.string().cuid() }), "params"), validate(z.object({ status: z.enum(["CONFIRMED", "PROCESSING", "SHIPPED", "OUT_FOR_DELIVERY", "DELIVERED"]) })), asyncHandler(async (req, res) => {
-  const order = await prisma.order.findUnique({ where: { id: req.params.id } });
+  const order = await prisma.order.findUnique({ where: { id: routeParam(req, "id") } });
   if (!order) throw notFound("Order not found");
   if (order.status === "CANCELLED" || order.status === "DELIVERED") throw badRequest("This order is already in a final state");
   const updated = await prisma.$transaction(async (tx) => {
@@ -94,41 +95,41 @@ router.get("/users", asyncHandler(async (req, res) => {
   res.json({ success: true, data: { users, total, page } });
 }));
 router.patch("/users/:id/role", validate(z.object({ id: z.string().cuid() }), "params"), validate(z.object({ role: z.enum(["USER", "ADMIN", "SELLER"]) })), asyncHandler(async (req, res) => {
-  if (req.params.id === req.user!.id && req.body.role !== "ADMIN") throw badRequest("You cannot remove your own admin role");
-  const user = await prisma.user.update({ where: { id: req.params.id }, data: { role: req.body.role }, select: { id: true, name: true, email: true, role: true } });
+  if (routeParam(req, "id") === req.user!.id && req.body.role !== "ADMIN") throw badRequest("You cannot remove your own admin role");
+  const user = await prisma.user.update({ where: { id: routeParam(req, "id") }, data: { role: req.body.role }, select: { id: true, name: true, email: true, role: true } });
   res.json({ success: true, data: user });
 }));
 
 const categoryInput = z.object({ name: z.string().trim().min(2).max(80), slug: z.string().regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/), description: z.string().max(500).optional(), imageUrl: z.string().url().optional(), sortOrder: z.number().int().default(0), isActive: z.boolean().default(true) });
 router.get("/categories", asyncHandler(async (_req, res) => { res.json({ success: true, data: await prisma.category.findMany({ orderBy: { sortOrder: "asc" }, include: { subCategories: true } }) }); }));
 router.post("/categories", validate(categoryInput), asyncHandler(async (req, res) => { const category = await prisma.category.create({ data: req.body }); res.status(201).json({ success: true, data: category }); }));
-router.patch("/categories/:id", validate(z.object({ id: z.string().cuid() }), "params"), validate(categoryInput.partial()), asyncHandler(async (req, res) => { const category = await prisma.category.update({ where: { id: req.params.id }, data: req.body }); res.json({ success: true, data: category }); }));
-router.delete("/categories/:id", validate(z.object({ id: z.string().cuid() }), "params"), asyncHandler(async (req, res) => { const result = await prisma.category.updateMany({ where: { id: req.params.id }, data: { isActive: false } }); if (!result.count) throw notFound("Category not found"); res.json({ success: true }); }));
+router.patch("/categories/:id", validate(z.object({ id: z.string().cuid() }), "params"), validate(categoryInput.partial()), asyncHandler(async (req, res) => { const category = await prisma.category.update({ where: { id: routeParam(req, "id") }, data: req.body }); res.json({ success: true, data: category }); }));
+router.delete("/categories/:id", validate(z.object({ id: z.string().cuid() }), "params"), asyncHandler(async (req, res) => { const result = await prisma.category.updateMany({ where: { id: routeParam(req, "id") }, data: { isActive: false } }); if (!result.count) throw notFound("Category not found"); res.json({ success: true }); }));
 
 const subCategoryInput = z.object({ categoryId: z.string().cuid(), name: z.string().trim().min(2).max(80), slug: z.string().regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/), isActive: z.boolean().default(true) }).strict();
 router.get("/subcategories", asyncHandler(async (_req, res) => { res.json({ success: true, data: await prisma.subCategory.findMany({ include: { category: { select: { id: true, name: true } } }, orderBy: [{ category: { sortOrder: "asc" } }, { name: "asc" }] }) }); }));
 router.post("/subcategories", validate(subCategoryInput), asyncHandler(async (req, res) => { const subCategory = await prisma.subCategory.create({ data: req.body }); res.status(201).json({ success: true, data: subCategory }); }));
-router.patch("/subcategories/:id", validate(z.object({ id: z.string().cuid() }), "params"), validate(subCategoryInput.partial()), asyncHandler(async (req, res) => { const subCategory = await prisma.subCategory.update({ where: { id: req.params.id }, data: req.body }); res.json({ success: true, data: subCategory }); }));
-router.delete("/subcategories/:id", validate(z.object({ id: z.string().cuid() }), "params"), asyncHandler(async (req, res) => { const result = await prisma.subCategory.updateMany({ where: { id: req.params.id }, data: { isActive: false } }); if (!result.count) throw notFound("Subcategory not found"); res.json({ success: true }); }));
+router.patch("/subcategories/:id", validate(z.object({ id: z.string().cuid() }), "params"), validate(subCategoryInput.partial()), asyncHandler(async (req, res) => { const subCategory = await prisma.subCategory.update({ where: { id: routeParam(req, "id") }, data: req.body }); res.json({ success: true, data: subCategory }); }));
+router.delete("/subcategories/:id", validate(z.object({ id: z.string().cuid() }), "params"), asyncHandler(async (req, res) => { const result = await prisma.subCategory.updateMany({ where: { id: routeParam(req, "id") }, data: { isActive: false } }); if (!result.count) throw notFound("Subcategory not found"); res.json({ success: true }); }));
 
 const brandInput = z.object({ name: z.string().trim().min(2).max(80), slug: z.string().regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/), logoUrl: z.string().url().optional(), isActive: z.boolean().default(true) });
 router.get("/brands", asyncHandler(async (_req, res) => { res.json({ success: true, data: await prisma.brand.findMany({ orderBy: { name: "asc" } }) }); }));
 router.post("/brands", validate(brandInput), asyncHandler(async (req, res) => { const brand = await prisma.brand.create({ data: req.body }); res.status(201).json({ success: true, data: brand }); }));
-router.patch("/brands/:id", validate(z.object({ id: z.string().cuid() }), "params"), validate(brandInput.partial()), asyncHandler(async (req, res) => { const brand = await prisma.brand.update({ where: { id: req.params.id }, data: req.body }); res.json({ success: true, data: brand }); }));
+router.patch("/brands/:id", validate(z.object({ id: z.string().cuid() }), "params"), validate(brandInput.partial()), asyncHandler(async (req, res) => { const brand = await prisma.brand.update({ where: { id: routeParam(req, "id") }, data: req.body }); res.json({ success: true, data: brand }); }));
 
 const couponInput = z.object({ code: z.string().trim().min(3).max(40).transform((value) => value.toUpperCase()), description: z.string().max(180).optional(), discountType: z.enum(["PERCENT", "FIXED"]), discountValue: z.number().positive(), maxDiscount: z.number().positive().optional(), minOrderAmount: z.number().nonnegative().default(0), usageLimit: z.number().int().positive().optional(), perUserLimit: z.number().int().positive().default(1), startsAt: z.coerce.date().default(() => new Date()), expiresAt: z.coerce.date(), isActive: z.boolean().default(true) }).strict();
 router.get("/coupons", asyncHandler(async (_req, res) => { res.json({ success: true, data: await prisma.coupon.findMany({ orderBy: { createdAt: "desc" } }) }); }));
 router.post("/coupons", validate(couponInput), asyncHandler(async (req, res) => { const data = req.body as z.infer<typeof couponInput>; if (data.expiresAt <= data.startsAt) throw badRequest("Coupon expiry must be after its start date"); const coupon = await prisma.coupon.create({ data: { ...data, discountValue: new Prisma.Decimal(data.discountValue), maxDiscount: data.maxDiscount ? new Prisma.Decimal(data.maxDiscount) : undefined, minOrderAmount: new Prisma.Decimal(data.minOrderAmount) } }); res.status(201).json({ success: true, data: coupon }); }));
-router.patch("/coupons/:id", validate(z.object({ id: z.string().cuid() }), "params"), validate(couponInput.partial()), asyncHandler(async (req, res) => { const data = req.body as Partial<z.infer<typeof couponInput>>; const coupon = await prisma.coupon.update({ where: { id: req.params.id }, data: { ...data, ...(data.discountValue !== undefined ? { discountValue: new Prisma.Decimal(data.discountValue) } : {}), ...(data.maxDiscount !== undefined ? { maxDiscount: new Prisma.Decimal(data.maxDiscount) } : {}), ...(data.minOrderAmount !== undefined ? { minOrderAmount: new Prisma.Decimal(data.minOrderAmount) } : {}) } }); res.json({ success: true, data: coupon }); }));
+router.patch("/coupons/:id", validate(z.object({ id: z.string().cuid() }), "params"), validate(couponInput.partial()), asyncHandler(async (req, res) => { const data = req.body as Partial<z.infer<typeof couponInput>>; const coupon = await prisma.coupon.update({ where: { id: routeParam(req, "id") }, data: { ...data, ...(data.discountValue !== undefined ? { discountValue: new Prisma.Decimal(data.discountValue) } : {}), ...(data.maxDiscount !== undefined ? { maxDiscount: new Prisma.Decimal(data.maxDiscount) } : {}), ...(data.minOrderAmount !== undefined ? { minOrderAmount: new Prisma.Decimal(data.minOrderAmount) } : {}) } }); res.json({ success: true, data: coupon }); }));
 
 const bannerInput = z.object({ title: z.string().trim().min(2).max(120), subtitle: z.string().max(200).optional(), imageUrl: z.string().url(), href: z.string().max(300).optional(), placement: z.enum(["HOME_HERO", "HOME_STRIP", "CATEGORY"]).default("HOME_HERO"), sortOrder: z.number().int().default(0), startsAt: z.coerce.date().optional(), endsAt: z.coerce.date().optional(), isActive: z.boolean().default(true) }).strict();
 router.get("/banners", asyncHandler(async (_req, res) => { res.json({ success: true, data: await prisma.banner.findMany({ orderBy: [{ placement: "asc" }, { sortOrder: "asc" }] }) }); }));
 router.post("/banners", validate(bannerInput), asyncHandler(async (req, res) => { const banner = await prisma.banner.create({ data: req.body }); res.status(201).json({ success: true, data: banner }); }));
-router.patch("/banners/:id", validate(z.object({ id: z.string().cuid() }), "params"), validate(bannerInput.partial()), asyncHandler(async (req, res) => { const banner = await prisma.banner.update({ where: { id: req.params.id }, data: req.body }); res.json({ success: true, data: banner }); }));
-router.delete("/banners/:id", validate(z.object({ id: z.string().cuid() }), "params"), asyncHandler(async (req, res) => { await prisma.banner.delete({ where: { id: req.params.id } }); res.json({ success: true }); }));
+router.patch("/banners/:id", validate(z.object({ id: z.string().cuid() }), "params"), validate(bannerInput.partial()), asyncHandler(async (req, res) => { const banner = await prisma.banner.update({ where: { id: routeParam(req, "id") }, data: req.body }); res.json({ success: true, data: banner }); }));
+router.delete("/banners/:id", validate(z.object({ id: z.string().cuid() }), "params"), asyncHandler(async (req, res) => { await prisma.banner.delete({ where: { id: routeParam(req, "id") } }); res.json({ success: true }); }));
 
 router.patch("/inventory/:productId", validate(z.object({ productId: z.string().cuid() }), "params"), validate(z.object({ quantity: z.number().int().min(0), note: z.string().max(200).optional() })), asyncHandler(async (req, res) => {
-  const product = await prisma.product.findUnique({ where: { id: req.params.productId }, select: { id: true, stock: true } });
+  const product = await prisma.product.findUnique({ where: { id: routeParam(req, "productId") }, select: { id: true, stock: true } });
   if (!product) throw notFound("Product not found");
   const delta = req.body.quantity - product.stock;
   const updated = await prisma.$transaction(async (tx) => {
