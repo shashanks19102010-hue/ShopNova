@@ -3,15 +3,15 @@
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import { ArrowUpRight, ChevronLeft, ChevronRight } from "lucide-react";
+import { ArrowRight, ChevronLeft, ChevronRight, ShieldCheck, Truck, RotateCcw } from "lucide-react";
 
 type Banner = { id: string; title: string; subtitle?: string | null; imageUrl: string; href?: string | null };
 
 const fallback: Banner[] = [{
   id: "everyday-edit",
-  title: "Everyday things, a little more considered.",
-  subtitle: "A thoughtful mix of useful technology, personal style and objects for the spaces we call home.",
-  imageUrl: "https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?w=1800&q=85",
+  title: "Good finds. Better everyday.",
+  subtitle: "From smart essentials to little home upgrades, discover pieces that make every day work better.",
+  imageUrl: "https://images.unsplash.com/photo-1498049794561-7780e7231661?w=1800&q=88",
   href: "/products"
 }];
 
@@ -20,45 +20,64 @@ export function Hero({ banners = [] }: { banners?: Banner[] }) {
   const [active, setActive] = useState(0);
   useEffect(() => {
     if (slides.length < 2) return;
-    const timer = window.setInterval(() => setActive((index) => (index + 1) % slides.length), 7000);
+    const timer = window.setInterval(() => setActive((index) => (index + 1) % slides.length), 6500);
     return () => window.clearInterval(timer);
   }, [slides.length]);
   const slide = slides[active] || slides[0]!;
 
   return (
-    <section className="container-shell pt-5 sm:pt-7">
-      <div className="hero-surface grid overflow-hidden bg-[#eeede6] md:min-h-[530px] md:grid-cols-[.88fr_1.12fr]">
-        <div className="flex flex-col items-start justify-center px-6 py-12 sm:px-10 md:px-14 md:py-16">
-          <p className="eyebrow">The Shop Nova collection</p>
-          <AnimatePresence mode="wait">
-            <motion.div key={slide.id} initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -7 }} transition={{ duration: .38 }}>
-              <h1 className="font-editorial mt-5 max-w-[540px] text-[2.75rem] font-normal leading-[1.08] tracking-[-.045em] text-[#20241d] sm:text-6xl lg:text-[4.4rem]">
-                {slide.title}
-              </h1>
-              <p className="mt-6 max-w-[390px] text-sm leading-7 text-[#64665d] sm:text-[15px]">
-                {slide.subtitle || "A thoughtful selection for the everyday."}
-              </p>
-            </motion.div>
-          </AnimatePresence>
-          <Link href={slide.href || "/products"} className="mt-8 inline-flex h-12 items-center gap-8 border-b border-[#4b5b3d] text-xs font-bold uppercase tracking-[.15em] text-[#38452f] transition hover:gap-10">
-            Discover the collection <ArrowUpRight size={16} />
-          </Link>
-          {slides.length > 1 && (
-            <div className="mt-10 flex items-center gap-3 text-xs text-[#77796f]">
-              <button type="button" aria-label="Previous banner" onClick={() => setActive((active - 1 + slides.length) % slides.length)} className="p-1 hover:text-[#20241d]"><ChevronLeft size={17} /></button>
-              <span className="tabular-nums">{String(active + 1).padStart(2, "0")} <span className="mx-1 text-[#b5b3a9]">/</span> {String(slides.length).padStart(2, "0")}</span>
-              <button type="button" aria-label="Next banner" onClick={() => setActive((active + 1) % slides.length)} className="p-1 hover:text-[#20241d]"><ChevronRight size={17} /></button>
+    <section className="container-shell pt-4 sm:pt-6">
+      <div className="relative isolate overflow-hidden rounded-[1.6rem] bg-[#0B2453] shadow-[0_24px_70px_rgba(11,36,83,.18)]">
+        <div className="absolute -right-24 -top-36 h-[25rem] w-[25rem] rounded-full border border-white/10" />
+        <div className="absolute -right-8 -top-20 h-[19rem] w-[19rem] rounded-full border border-white/10" />
+        <div className="grid min-h-[510px] items-stretch md:grid-cols-[.92fr_1.08fr] lg:min-h-[570px]">
+          <div className="relative z-10 flex flex-col items-start justify-center px-6 py-12 sm:px-10 md:px-12 lg:px-16 lg:py-16">
+            <span className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-3 py-1.5 text-[10px] font-bold uppercase tracking-[.13em] text-[#DCE9FF]">
+              <span className="h-1.5 w-1.5 rounded-full bg-[#F97316]" /> The Shop Nova edit
+            </span>
+            <AnimatePresence mode="wait">
+              <motion.div key={slide.id} initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -8 }} transition={{ duration: .32 }}>
+                <h1 className="mt-6 max-w-[550px] text-[2.65rem] font-extrabold leading-[1.05] tracking-[-.055em] text-white sm:text-5xl lg:text-[4.1rem]">
+                  {slide.title}
+                </h1>
+                <p className="mt-6 max-w-[440px] text-sm leading-7 text-[#D5E1F3] sm:text-base">
+                  {slide.subtitle || "Discover smart choices for work, home and everything in between."}
+                </p>
+              </motion.div>
+            </AnimatePresence>
+            <div className="mt-8 flex w-full flex-wrap items-center gap-3 sm:w-auto">
+              <Link href={slide.href || "/products"} className="inline-flex h-12 items-center justify-center gap-3 rounded-lg bg-[#F97316] px-6 text-xs font-extrabold text-white shadow-lg shadow-black/15 transition hover:-translate-y-0.5 hover:bg-[#E45A09]">
+                Shop the collection <ArrowRight size={16} />
+              </Link>
+              <Link href="/products?sort=popular" className="inline-flex h-12 items-center justify-center rounded-lg border border-white/25 px-5 text-xs font-bold text-white transition hover:bg-white/10">
+                Explore bestsellers
+              </Link>
             </div>
-          )}
-        </div>
-        <div className="relative min-h-[290px] overflow-hidden bg-[#d8d6cb] md:min-h-[530px]">
-          <AnimatePresence mode="wait">
-            <motion.div key={slide.id} initial={{ opacity: .35, scale: 1.025 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0 }} transition={{ duration: .7 }} className="absolute inset-0">
-              <div className="absolute inset-0 bg-cover bg-center" style={{ backgroundImage: "url('" + slide.imageUrl + "')" }} role="img" aria-label={slide.title} />
-            </motion.div>
-          </AnimatePresence>
-          <div className="absolute inset-x-0 bottom-0 flex items-center justify-between bg-gradient-to-t from-black/45 to-transparent px-5 pb-5 pt-16 text-[9px] font-semibold uppercase tracking-[.2em] text-white sm:px-8 sm:pb-7">
-            <span>Objects for everyday living</span><span>Shop Nova · EST. 2026</span>
+            <div className="mt-10 grid w-full max-w-[430px] grid-cols-3 gap-3 border-t border-white/15 pt-5">
+              <div className="flex items-center gap-2 text-[10px] font-semibold text-[#D5E1F3]"><Truck size={16} className="shrink-0 text-[#FF9A57]" /> Fast delivery</div>
+              <div className="flex items-center gap-2 text-[10px] font-semibold text-[#D5E1F3]"><ShieldCheck size={16} className="shrink-0 text-[#FF9A57]" /> Secure pay</div>
+              <div className="flex items-center gap-2 text-[10px] font-semibold text-[#D5E1F3]"><RotateCcw size={16} className="shrink-0 text-[#FF9A57]" /> Easy returns</div>
+            </div>
+            {slides.length > 1 && (
+              <div className="mt-6 flex items-center gap-3 text-xs text-[#D5E1F3]">
+                <button type="button" aria-label="Previous banner" onClick={() => setActive((active - 1 + slides.length) % slides.length)} className="flex h-8 w-8 items-center justify-center rounded-full border border-white/20 transition hover:bg-white/10"><ChevronLeft size={16} /></button>
+                <span className="tabular-nums">{String(active + 1).padStart(2, "0")} <span className="mx-1 text-white/40">/</span> {String(slides.length).padStart(2, "0")}</span>
+                <button type="button" aria-label="Next banner" onClick={() => setActive((active + 1) % slides.length)} className="flex h-8 w-8 items-center justify-center rounded-full border border-white/20 transition hover:bg-white/10"><ChevronRight size={16} /></button>
+              </div>
+            )}
+          </div>
+          <div className="relative min-h-[280px] overflow-hidden bg-[#24436D] md:min-h-full">
+            <AnimatePresence mode="wait">
+              <motion.div key={slide.id} initial={{ opacity: .3, scale: 1.04 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0 }} transition={{ duration: .6 }} className="absolute inset-0">
+                <div className="absolute inset-0 bg-cover bg-center" style={{ backgroundImage: "url('" + slide.imageUrl + "')" }} role="img" aria-label={slide.title} />
+                <div className="absolute inset-0 bg-gradient-to-r from-[#0B2453]/30 via-transparent to-[#0B2453]/10" />
+              </motion.div>
+            </AnimatePresence>
+            <div className="absolute bottom-5 left-5 rounded-xl border border-white/20 bg-[#0B2453]/75 px-4 py-3 text-white shadow-lg backdrop-blur-md sm:bottom-7 sm:left-7">
+              <p className="text-[9px] font-bold uppercase tracking-[.16em] text-[#FFB47F]">Picked for real life</p>
+              <p className="mt-1 text-xs font-semibold">Useful. Reliable. A little more you.</p>
+            </div>
+            <span className="absolute right-6 top-6 flex h-12 w-12 items-center justify-center rounded-full bg-[#F97316] text-sm font-black text-white shadow-lg">SN</span>
           </div>
         </div>
       </div>
