@@ -10,7 +10,7 @@ export const metadata: Metadata = {
 async function loadProducts(): Promise<Product[]> {
   const api = process.env.API_URL || "http://localhost:4000/api/v1";
   try {
-    const response = await fetch(api + "/products?page=1&limit=100", { cache: "no-store" });
+    const response = await fetch(api + "/products?page=1&limit=48", { cache: "no-store" });
     if (!response.ok) return products;
     const payload = await response.json();
     const rows = payload?.data?.items || payload?.data || payload?.items || [];
