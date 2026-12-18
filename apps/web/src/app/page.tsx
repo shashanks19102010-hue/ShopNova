@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowRight, BadgePercent, PackageCheck, ShieldCheck, Headphones, RotateCcw, Sparkles } from "lucide-react";
+import { ArrowRight, PackageCheck, ShieldCheck, Headphones, RotateCcw, ArrowUpRight } from "lucide-react";
 import { Hero } from "@/components/store/hero";
 import { CategoryGrid } from "@/components/store/category-grid";
 import { ProductGrid } from "@/components/store/product-grid";
@@ -48,22 +48,22 @@ export default async function HomePage() {
   const { catalogue, banners } = await loadStorefront();
   const featured = (catalogue.filter((item) => item.featured).length ? catalogue.filter((item) => item.featured) : catalogue).slice(0, 4);
   const bestsellers = [...catalogue].sort((a, b) => b.reviewCount - a.reviewCount).slice(0, 4);
-  const valuePicks = [...catalogue].sort((a, b) => b.discountPct - a.discountPct).slice(0, 4);
 
   return (
     <>
       <Hero banners={banners} />
-      <section className="container-shell relative z-10 -mt-5">
-        <div className="grid grid-cols-2 gap-2 rounded-2xl border border-slate-100 bg-white p-3 shadow-soft sm:grid-cols-4 sm:gap-3 sm:p-5">
+
+      <section className="container-shell border-b border-[#e2e0d7] py-5 sm:py-6">
+        <div className="grid grid-cols-2 gap-y-5 sm:grid-cols-4 sm:gap-5">
           {[
-            { icon: PackageCheck, title: "Free delivery", desc: "On orders over ₹999" },
+            { icon: PackageCheck, title: "Thoughtfully selected", desc: "A considered product edit" },
             { icon: ShieldCheck, title: "Secure checkout", desc: "Protected payment flow" },
-            { icon: RotateCcw, title: "Easy returns", desc: "Simple return experience" },
-            { icon: Headphones, title: "Here to help", desc: "Friendly customer support" }
+            { icon: RotateCcw, title: "Easy returns", desc: "On eligible items" },
+            { icon: Headphones, title: "Here to help", desc: "Support when you need it" }
           ].map((item) => (
-            <div key={item.title} className="flex items-center gap-3 rounded-xl p-2 sm:p-3">
-              <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-brand-50 text-brand-600"><item.icon size={19} /></span>
-              <span className="min-w-0"><span className="block text-xs font-extrabold text-slate-900 sm:text-sm">{item.title}</span><span className="mt-1 block text-[10px] text-slate-400 sm:text-xs">{item.desc}</span></span>
+            <div key={item.title} className="flex items-center gap-3 px-1">
+              <span className="flex h-9 w-9 shrink-0 items-center justify-center border border-[#deddd5] text-[#657650]"><item.icon size={16} strokeWidth={1.4} /></span>
+              <span><span className="block text-[10px] font-semibold text-[#3f433a]">{item.title}</span><span className="mt-1 block text-[9px] text-[#898a80]">{item.desc}</span></span>
             </div>
           ))}
         </div>
@@ -72,43 +72,40 @@ export default async function HomePage() {
       <RecentlyViewed />
 
       <section className="container-shell py-12 sm:py-16">
-        <SectionHeading eyebrow="Find your corner" title="What are you shopping for today?" description="Jump straight into the categories you love, then discover something new along the way." href="/products" />
+        <SectionHeading eyebrow="Explore by category" title="A place for everything." description="From the everyday essentials to the pieces that make a space feel like yours." href="/products" />
         <CategoryGrid />
       </section>
 
-      <section className="border-y border-brand-100 bg-gradient-to-br from-[#f1f5ff] via-white to-[#fff3ed] py-12 sm:py-16">
+      <section className="bg-[#eeede7] py-12 sm:py-16">
         <div className="container-shell">
-          <div className="mb-7 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
-            <div><p className="eyebrow">Good value, right now</p><h2 className="mt-2 text-2xl font-black tracking-tight text-slate-950 sm:text-3xl">Worth a closer look.</h2><p className="mt-2 max-w-xl text-sm leading-6 text-slate-500">Hand-picked products with standout value. Compare, explore and choose what works for you.</p></div>
-            <Link href="/products?sort=popular" className="inline-flex items-center gap-2 text-sm font-extrabold text-brand-600 hover:text-brand-700">Explore all picks <ArrowRight size={16} /></Link>
-          </div>
-          <ProductGrid items={valuePicks} />
+          <SectionHeading eyebrow="Selected for you" title="The everyday edit." description="Useful, well-considered pieces for the little rituals and bigger days." href="/products" />
+          <ProductGrid items={featured} priorityFirst />
         </div>
       </section>
 
       <section className="container-shell py-12 sm:py-16">
-        <div className="relative isolate overflow-hidden rounded-[2rem] bg-[#14213d] px-6 py-8 text-white shadow-soft sm:px-10 sm:py-10 lg:flex lg:items-center lg:justify-between lg:gap-8">
-          <div aria-hidden="true" className="absolute -right-12 -top-24 h-72 w-72 rounded-full bg-[#ff6b35]/25 blur-3xl" />
-          <div className="relative max-w-2xl">
-            <p className="inline-flex items-center gap-2 text-[10px] font-extrabold uppercase tracking-[.2em] text-[#ffb28f]"><BadgePercent size={14} /> A better way to browse</p>
-            <h2 className="mt-3 text-2xl font-black tracking-tight sm:text-3xl">The little upgrades make a big difference.</h2>
-            <p className="mt-3 max-w-xl text-sm leading-6 text-slate-300">Explore a growing collection of useful finds across tech, style, home and everyday care.</p>
+        <div className="grid gap-0 md:grid-cols-[.9fr_1.1fr]">
+          <div className="flex min-h-[300px] flex-col items-start justify-center bg-[#dfe2d6] px-7 py-10 sm:px-10 md:px-12">
+            <p className="eyebrow">Made for your everyday</p>
+            <h2 className="font-editorial mt-4 max-w-sm text-3xl font-normal leading-tight tracking-[-.035em] text-[#20241d] sm:text-4xl">The things around us should feel just right.</h2>
+            <p className="mt-4 max-w-sm text-xs leading-6 text-[#676b5f] sm:text-sm">Discover useful technology, considered personal style and objects that bring a little more calm to your home.</p>
+            <Link href="/products" className="mt-7 inline-flex items-center gap-3 border-b border-[#4b5b3d] pb-2 text-[10px] font-bold uppercase tracking-[.14em] text-[#38452f]">Explore all objects <ArrowUpRight size={15} /></Link>
           </div>
-          <Link href="/products" className="relative mt-6 inline-flex h-11 shrink-0 items-center justify-center gap-2 rounded-xl bg-[#ff6b35] px-5 text-sm font-extrabold text-white transition hover:-translate-y-0.5 hover:bg-[#e95421] lg:mt-0">Shop the collection <ArrowRight size={16} /></Link>
+          <div className="relative min-h-[300px] overflow-hidden bg-[#d2d0c4]">
+            <div className="absolute inset-0 bg-cover bg-center transition duration-700 hover:scale-[1.02]" style={{ backgroundImage: "url('https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?w=1400&q=85')" }} role="img" aria-label="Calm contemporary home interior" />
+          </div>
         </div>
       </section>
 
       <section className="container-shell pb-14 sm:pb-16">
-        <SectionHeading eyebrow="Customer favourites" title="Popular with shoppers." description="A few of the products people come back to." href="/products?sort=popular" />
+        <SectionHeading eyebrow="Loved by our customers" title="The pieces people return to." description="A few favourites worth taking another look at." href="/products?sort=popular" />
         <ProductGrid items={bestsellers} />
       </section>
 
-      <section className="border-y border-slate-100 bg-white py-10">
-        <div className="container-shell flex flex-col items-center text-center">
-          <Sparkles size={22} className="text-accent-500" />
-          <h2 className="mt-3 text-2xl font-black tracking-tight text-slate-950">Good finds. Better everyday.</h2>
-          <p className="mt-2 max-w-lg text-sm leading-6 text-slate-500">Shop Nova brings useful, considered finds together in one place — with a simpler way to discover what you love.</p>
-          <Link href="/products" className="mt-5 inline-flex items-center gap-2 text-sm font-extrabold text-brand-600 hover:text-brand-700">Browse everything <ArrowRight size={16} /></Link>
+      <section className="border-y border-[#e2e0d7] bg-[#f0efe9] py-9 sm:py-11">
+        <div className="container-shell flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-center">
+          <div><p className="eyebrow">A better way to shop</p><h2 className="font-editorial mt-2 text-2xl font-normal text-[#20241d] sm:text-3xl">Thoughtful finds, without the noise.</h2></div>
+          <Link href="/products" className="inline-flex items-center gap-3 border-b border-[#4b5b3d] pb-2 text-[10px] font-bold uppercase tracking-[.14em] text-[#4b5b3d]">Browse the collection <ArrowRight size={15} /></Link>
         </div>
       </section>
     </>

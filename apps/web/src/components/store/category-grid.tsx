@@ -5,18 +5,20 @@ import { categories } from "@/lib/catalog";
 
 export function CategoryGrid() {
   return (
-    <div className="mt-7 grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
+    <div className="mt-8 grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-4">
       {categories.map((item, index) => (
-        <Link key={item.slug} href={"/products?category=" + item.slug} className="group relative isolate min-h-[205px] overflow-hidden rounded-2xl bg-slate-100 shadow-card transition duration-300 hover:-translate-y-1 hover:shadow-lift sm:min-h-[245px]">
-          <Image src={item.image} alt={item.name} fill sizes="(max-width: 640px) 50vw, 25vw" className="object-cover transition duration-700 group-hover:scale-110" />
-          <div className="absolute inset-0 bg-gradient-to-t from-[#101b35]/90 via-[#101b35]/15 to-transparent" />
-          <span className="absolute left-3 top-3 rounded-full border border-white/30 bg-white/20 px-2.5 py-1 text-[9px] font-extrabold uppercase tracking-widest text-white backdrop-blur-md">0{index + 1} / SHOP</span>
-          <div className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-2 p-4 text-white sm:p-5">
+        <Link key={item.slug} href={"/products?category=" + item.slug} className="group block">
+          <div className="relative aspect-[.82] overflow-hidden bg-[#eeede7]">
+            <Image src={item.image} alt={item.name} fill sizes="(max-width: 640px) 50vw, 25vw" className="object-cover transition duration-700 group-hover:scale-[1.035]" />
+            <span className="absolute left-3 top-3 text-[9px] font-semibold tracking-[.16em] text-white/90 drop-shadow sm:left-4 sm:top-4">0{index + 1}</span>
+            <span className="absolute bottom-3 right-3 flex h-8 w-8 items-center justify-center rounded-full bg-[#f7f6f2]/95 text-[#4b5b3d] opacity-0 transition duration-300 group-hover:opacity-100 sm:bottom-4 sm:right-4"><ArrowUpRight size={16} /></span>
+          </div>
+          <div className="flex items-baseline justify-between gap-2 pt-3">
             <div>
-              <h3 className="text-base font-black leading-tight sm:text-xl">{item.name}</h3>
-              <p className="mt-1 text-[10px] font-medium text-white/75 sm:text-xs">{item.caption}</p>
+              <h3 className="font-editorial text-base font-normal text-[#20241d] sm:text-lg">{item.name}</h3>
+              <p className="mt-1 text-[10px] text-[#85867d] sm:text-xs">{item.caption}</p>
             </div>
-            <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-white text-[#244bd0] transition group-hover:bg-[#ff6b35] group-hover:text-white"><ArrowUpRight size={16} /></span>
+            <span className="text-[9px] font-medium tracking-widest text-[#a2a195]">SHOP</span>
           </div>
         </Link>
       ))}

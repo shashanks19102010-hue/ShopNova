@@ -1,21 +1,10 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 960" role="img" aria-labelledby="title desc">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 110" role="img" aria-labelledby="title desc">
   <title id="title">Shop Nova</title>
-  <desc id="desc">Shop Nova shopping bag monogram logo in navy, blue and warm orange.</desc>
-  <defs>
-    <linearGradient id="blue" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#19B9F2"/><stop offset=".52" stop-color="#087BFA"/><stop offset="1" stop-color="#173FCE"/></linearGradient>
-    <linearGradient id="orbit" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#147BFA"/><stop offset=".58" stop-color="#FF9B18"/><stop offset="1" stop-color="#F97316"/></linearGradient>
-  </defs>
-  <g transform="translate(0 5)">
-    <path d="M315 290v-48c0-91 74-165 165-165s165 74 165 165v48" fill="none" stroke="#0B1B42" stroke-width="38" stroke-linecap="round"/>
-    <path d="M260 300h440c38 0 68 30 68 68v32" fill="none" stroke="#0B1B42" stroke-width="34" stroke-linecap="round"/>
-    <path d="M255 365h450" fill="none" stroke="#0B1B42" stroke-width="20" stroke-linecap="round"/>
-    <path d="M198 450c0-43 35-78 78-78h244l62 70H278c-14 0-25 11-25 25s11 25 25 25h92c62 0 112 50 112 112s-50 112-112 112H145l58-70h167c23 0 42-19 42-42s-19-42-42-42h-94c-43 0-78-35-78-78z" fill="#0B1B42"/>
-    <path d="M505 390h94l-24 252h-93z" fill="url(#blue)"/>
-    <path d="M592 390h84l116 252h-96l-59-133-34 133h-91z" fill="url(#blue)"/>
-    <path d="M178 690c130 70 535-22 637-224 24-48 9-89-23-108" fill="none" stroke="url(#orbit)" stroke-width="13" stroke-linecap="round"/>
-    <path d="M793 308l13-38 13 38 38 13-38 13-13 38-13-38-38-13z" fill="#F97316"/>
-  </g>
-  <text x="480" y="825" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="104" font-weight="800" letter-spacing="-5">
-    <tspan fill="#0B1B42">Shop </tspan><tspan fill="#087BFA">Nova</tspan>
-  </text>
+  <desc id="desc">Shop Nova editorial wordmark with a simple monogram.</desc>
+  <rect x="2" y="2" width="106" height="106" rx="53" fill="none" stroke="#4b5b3d" stroke-width="2"/>
+  <path d="M33 78V32h8l28 34V32h8v46h-8L41 44v34z" fill="#4b5b3d"/>
+  <path d="M86 25l3 9 9 3-9 3-3 9-3-9-9-3 9-3z" fill="#a48143"/>
+  <text x="132" y="66" fill="#20241d" font-family="Georgia, 'Times New Roman', serif" font-size="49" letter-spacing="8">SHOP NOVA</text>
+  <path d="M135 82h354" stroke="#c7c5b9" stroke-width="1"/>
+  <text x="136" y="101" fill="#77796f" font-family="Arial, sans-serif" font-size="9" letter-spacing="4">A CONSIDERED MARKETPLACE</text>
 </svg>

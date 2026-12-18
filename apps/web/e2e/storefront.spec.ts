@@ -1,11 +1,11 @@
 import { test, expect } from "@playwright/test";
 
-test("homepage and product discovery render on a narrow viewport", async ({ page }) => {
+test("premium storefront and product discovery render on a narrow viewport", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto("/");
-  await expect(page.getByRole("heading", { name: /big discoveries\. better prices\./i })).toBeVisible();
+  await expect(page.getByRole("heading", { name: /everyday things, a little more considered/i })).toBeVisible();
   await page.goto("/products");
-  await expect(page.getByRole("heading", { name: /find your next favourite/i })).toBeVisible();
+  await expect(page.getByRole("heading", { name: /a considered collection/i })).toBeVisible();
   await expect(page.getByRole("button", { name: /filters/i })).toBeVisible();
 });
 
