@@ -37,7 +37,7 @@ export function ProductCard({ product, priority = false }: { product: Product; p
           <button type="button" onClick={() => void toggleWishlist(product)} className="absolute right-3 top-3 flex h-8 w-8 items-center justify-center bg-[#F7F9FD]/95 text-[#334866] transition hover:text-[#8a4f48]" aria-label={saved ? "Remove from wishlist" : "Add to wishlist"} aria-pressed={saved}>
             <Heart size={16} className={saved ? "fill-current text-[#8a4f48]" : ""} strokeWidth={1.5} />
           </button>
-          <button type="button" onClick={() => setQuickView(true)} className="absolute bottom-3 left-3 hidden h-9 items-center gap-2 rounded-lg bg-white/95 px-3 text-[10px] font-bold uppercase tracking-[.08em] text-[#1557C0] opacity-0 shadow-sm transition group-hover:opacity-100 sm:inline-flex" aria-label={"Quick view " + product.title}>
+          <button type="button" onClick={() => setQuickView(true)} className="absolute bottom-3 left-3 inline-flex h-9 items-center gap-2 rounded-lg bg-white/95 px-3 text-[10px] font-bold uppercase tracking-[.08em] text-[#1557C0] opacity-100 shadow-sm transition sm:opacity-0 sm:group-hover:opacity-100" aria-label={"Quick view " + product.title}>
             <Eye size={13} strokeWidth={1.5} /> Quick view
           </button>
         </div>

@@ -15,7 +15,11 @@ test("product detail adds the selected item to the shopping bag", async ({ page 
   await page.waitForLoadState("networkidle");
   await expect(page.getByRole("heading", { name: "Studio Wireless Headphones" })).toBeVisible();
   await page.getByRole("button", { name: /add to bag/i }).click();
-  await page.goto("/cart");
+  await expect.poll(async () => page.evaluate(() => {
+    const raw = localStorage.getItem("supernova-cart");
+    return raw ? JSON.parse(raw).state?.items?.length ?? 0 : 0;
+  })).toBe(1);
+  await page.getByRole("link", { name: /view bag/i }).click();
   await expect(page.getByRole("heading", { name: /your shopping bag/i })).toBeVisible();
   await expect(page.getByText("Studio Wireless Headphones")).toBeVisible();
   await expect(page.getByText("₹3,499")).toBeVisible();
@@ -27,13 +31,17 @@ test("search results filter the seeded catalogue", async ({ page }) => {
   await expect(page.getByText("Ceramic Table Lamp")).toHaveCount(0);
 });
 
-test("wishlist and quick view controls work on product cards", async ({ page }) => {
+test("wishlist and quick view controls work on touch-sized product cards", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
   await page.goto("/products");
   await page.waitForLoadState("networkidle");
   await page.getByRole("button", { name: "Add to wishlist" }).first().click();
-  await expect(page.getByLabel("Wishlist", { exact: true })).toBeVisible();
+  await expect.poll(async () => page.evaluate(() => {
+    const raw = localStorage.getItem("supernova-wishlist");
+    return raw ? JSON.parse(raw).state?.items?.length ?? 0 : 0;
+  })).toBe(1);
   const quickView = page.getByRole("button", { name: /quick view/i }).first();
-  await quickView.locator("xpath=ancestor::article").hover();
+  await expect(quickView).toBeVisible();
   await quickView.click();
   await expect(page.getByRole("dialog")).toBeVisible();
   await page.getByRole("button", { name: "Close quick view" }).click();
@@ -41,8 +49,8 @@ test("wishlist and quick view controls work on product cards", async ({ page }) 
 });
 
 test("signup sends a registration request and takes the user to account", async ({ page }) => {
-  await page.route("**/api/v1/auth/refresh", (route) => route.fulfill({ status: 401, contentType: "application/json", body: JSON.stringify({ success: false }) }));
-  await page.route("**/api/v1/auth/register", (route) => route.fulfill({
+  await page.route("**/auth/refresh", (route) => route.fulfill({ status: 401, contentType: "application/json", body: JSON.stringify({ success: false }) }));
+  await page.route("**/auth/register", (route) => route.fulfill({
     status: 201,
     contentType: "application/json",
     body: JSON.stringify({
@@ -54,7 +62,7 @@ test("signup sends a registration request and takes the user to account", async 
     })
   }));
   await page.goto("/signup");
-  await page.waitForLoadState("networkidle");
+  await expect(page.locator('form[data-hydrated="true"]')).toBeVisible();
   await page.getByLabel("Your name").fill("Sample Customer");
   await page.getByLabel("Email address").fill("sample@example.com");
   await page.getByLabel("Password").fill("StrongPassword123!");
