@@ -29,7 +29,9 @@ test("wishlist and quick view controls are available on product cards", async ({
   await page.goto("/products");
   await page.getByRole("button", { name: "Add to wishlist" }).first().click();
   await expect(page.getByRole("link", { name: "Wishlist" })).toBeVisible();
-  await page.getByRole("button", { name: /quick view/i }).first().click();
+  const quickView = page.getByRole("button", { name: /quick view/i }).first();
+  await quickView.locator("xpath=ancestor::article").hover();
+  await quickView.click();
   await expect(page.getByRole("dialog")).toBeVisible();
   await page.getByRole("button", { name: "Close quick view" }).click();
   await expect(page.getByRole("dialog")).toHaveCount(0);
