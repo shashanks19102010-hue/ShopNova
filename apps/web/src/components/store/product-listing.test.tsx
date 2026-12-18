@@ -41,7 +41,7 @@ describe("ProductListing", () => {
   it("can show only products that are in stock", async () => {
     const user = userEvent.setup();
     render(<ProductListing products={sample} />);
-    await user.click(screen.getByLabelText("Show in-stock products only"));
+    await user.click(screen.getByLabelText("In-stock products only"));
     expect(screen.queryByText("Everyday Smart Watch")).not.toBeInTheDocument();
     expect(screen.getByText("Studio Wireless Headphones")).toBeInTheDocument();
   });

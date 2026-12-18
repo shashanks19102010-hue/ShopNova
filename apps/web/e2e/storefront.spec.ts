@@ -1,11 +1,12 @@
 import { test, expect } from "@playwright/test";
 
-test("premium storefront and product discovery render on a narrow viewport", async ({ page }) => {
+test("blue and orange storefront and product discovery render on a narrow viewport", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto("/");
-  await expect(page.getByRole("heading", { name: /everyday things, a little more considered/i })).toBeVisible();
+  await expect(page.getByRole("heading", { name: /good finds\. better everyday/i })).toBeVisible();
+  await expect(page.getByRole("link", { name: /shop the collection/i })).toBeVisible();
   await page.goto("/products");
-  await expect(page.getByRole("heading", { name: /a considered collection/i })).toBeVisible();
+  await expect(page.getByRole("heading", { name: /shop all products/i })).toBeVisible();
   await expect(page.getByRole("button", { name: /filters/i })).toBeVisible();
 });
 
@@ -25,7 +26,7 @@ test("search results filter the seeded catalogue", async ({ page }) => {
   await expect(page.getByText("Ceramic Table Lamp")).toHaveCount(0);
 });
 
-test("wishlist and quick view controls are available on product cards", async ({ page }) => {
+test("wishlist and quick view controls work on product cards", async ({ page }) => {
   await page.goto("/products");
   await page.getByRole("button", { name: "Add to wishlist" }).first().click();
   await expect(page.getByRole("link", { name: "Wishlist" })).toBeVisible();

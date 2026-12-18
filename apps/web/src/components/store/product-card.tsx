@@ -24,20 +24,20 @@ export function ProductCard({ product, priority = false }: { product: Product; p
 
   return (
     <>
-      <article className="product-card group">
-        <div className="relative aspect-[4/5] overflow-hidden bg-[#EFF4FB]">
+      <article className="product-card group overflow-hidden rounded-2xl border border-[#E4EAF3] bg-white p-2.5 shadow-card transition duration-300 hover:-translate-y-1 hover:shadow-lift sm:p-3">
+        <div className="relative aspect-[4/5] overflow-hidden rounded-xl bg-[#EFF4FB]">
           <Link href={"/product/" + product.slug} aria-label={"View " + product.title}>
             <Image src={product.image} alt={product.title} fill sizes="(max-width: 640px) 50vw, 25vw" priority={priority} className="object-cover transition duration-700 group-hover:scale-[1.035]" />
           </Link>
           {product.discountPct > 0 && (
-            <span className="absolute left-3 top-3 bg-[#F7F9FD]/95 px-2 py-1 text-[9px] font-semibold tracking-[.08em] text-[#1557C0]">
+            <span className="absolute left-3 top-3 rounded-full bg-[#F97316] px-2.5 py-1 text-[9px] font-extrabold tracking-[.06em] text-white shadow-sm">
               SAVE {product.discountPct}%
             </span>
           )}
           <button type="button" onClick={() => void toggleWishlist(product)} className="absolute right-3 top-3 flex h-8 w-8 items-center justify-center bg-[#F7F9FD]/95 text-[#334866] transition hover:text-[#8a4f48]" aria-label={saved ? "Remove from wishlist" : "Add to wishlist"} aria-pressed={saved}>
             <Heart size={16} className={saved ? "fill-current text-[#8a4f48]" : ""} strokeWidth={1.5} />
           </button>
-          <button type="button" onClick={() => setQuickView(true)} className="absolute bottom-3 left-3 hidden h-9 items-center gap-2 bg-[#F7F9FD]/95 px-3 text-[10px] font-semibold uppercase tracking-[.1em] text-[#14243D] opacity-0 transition group-hover:opacity-100 sm:inline-flex" aria-label={"Quick view " + product.title}>
+          <button type="button" onClick={() => setQuickView(true)} className="absolute bottom-3 left-3 hidden h-9 items-center gap-2 rounded-lg bg-white/95 px-3 text-[10px] font-bold uppercase tracking-[.08em] text-[#1557C0] opacity-0 shadow-sm transition group-hover:opacity-100 sm:inline-flex" aria-label={"Quick view " + product.title}>
             <Eye size={13} strokeWidth={1.5} /> Quick view
           </button>
         </div>

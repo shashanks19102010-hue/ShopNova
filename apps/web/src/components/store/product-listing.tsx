@@ -93,7 +93,7 @@ export function ProductListing({ products, initialQuery = "", initialCategory = 
       <div className="mb-9 border-b border-[#DCE4F0] pb-7 sm:mb-10 sm:pb-9">
         <p className="eyebrow">Shop Nova / The collection</p>
         <div className="mt-3 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
-          <div><h1 className="font-editorial text-4xl font-normal tracking-[-.04em] text-[#14243D] sm:text-5xl">A considered collection.</h1><p className="mt-3 max-w-xl text-sm leading-6 text-[#607089]">Useful things, thoughtful details and everyday favourites — gathered in one place.</p></div>
+          <div><h1 className="font-editorial text-4xl font-normal tracking-[-.04em] text-[#14243D] sm:text-5xl">Shop all products</h1><p className="mt-3 max-w-xl text-sm leading-6 text-[#607089]">Browse the latest electronics, fashion, home essentials and everyday favourites.</p></div>
           <div className="flex gap-2"><Button variant="outline" size="sm" className="lg:hidden" onClick={() => setMobileFilters(true)}><SlidersHorizontal size={14} /> Filters {activeFilterCount > 0 && <span className="ml-1 text-[10px]">({activeFilterCount})</span>}</Button><select aria-label="Sort products" value={sort} onChange={(event) => setSort(event.target.value)} className="form-input h-10 w-40 bg-transparent sm:w-48"><option value="relevance">Recommended</option><option value="popular">Most popular</option><option value="price-asc">Price: low to high</option><option value="price-desc">Price: high to low</option><option value="discount">Biggest discount</option><option value="newest">Newest first</option></select></div>
         </div>
       </div>
