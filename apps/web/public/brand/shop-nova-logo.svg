@@ -1,21 +1,13 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 960" role="img" aria-labelledby="title desc">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 112" role="img" aria-labelledby="title desc">
   <title id="title">Shop Nova</title>
-  <desc id="desc">Shop Nova shopping bag monogram logo in navy, blue and warm orange.</desc>
-  <defs>
-    <linearGradient id="blue" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#19B9F2"/><stop offset=".52" stop-color="#087BFA"/><stop offset="1" stop-color="#173FCE"/></linearGradient>
-    <linearGradient id="orbit" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#147BFA"/><stop offset=".58" stop-color="#FF9B18"/><stop offset="1" stop-color="#F97316"/></linearGradient>
-  </defs>
-  <g transform="translate(0 5)">
-    <path d="M315 290v-48c0-91 74-165 165-165s165 74 165 165v48" fill="none" stroke="#0B1B42" stroke-width="38" stroke-linecap="round"/>
-    <path d="M260 300h440c38 0 68 30 68 68v32" fill="none" stroke="#0B1B42" stroke-width="34" stroke-linecap="round"/>
-    <path d="M255 365h450" fill="none" stroke="#0B1B42" stroke-width="20" stroke-linecap="round"/>
-    <path d="M198 450c0-43 35-78 78-78h244l62 70H278c-14 0-25 11-25 25s11 25 25 25h92c62 0 112 50 112 112s-50 112-112 112H145l58-70h167c23 0 42-19 42-42s-19-42-42-42h-94c-43 0-78-35-78-78z" fill="#0B1B42"/>
-    <path d="M505 390h94l-24 252h-93z" fill="url(#blue)"/>
-    <path d="M592 390h84l116 252h-96l-59-133-34 133h-91z" fill="url(#blue)"/>
-    <path d="M178 690c130 70 535-22 637-224 24-48 9-89-23-108" fill="none" stroke="url(#orbit)" stroke-width="13" stroke-linecap="round"/>
-    <path d="M793 308l13-38 13 38 38 13-38 13-13 38-13-38-38-13z" fill="#F97316"/>
+  <desc id="desc">Shop Nova blue shopping bag mark with an orange spark and bold wordmark.</desc>
+  <g transform="translate(3 4)">
+    <rect width="102" height="102" rx="28" fill="#1557C0"/>
+    <path d="M28 43h46l-4 39H32l-4-39Z" fill="#fff"/>
+    <path d="M40 44v-8a11 11 0 0 1 22 0v8" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"/>
+    <path d="m76 16 4.5 11.5L92 32l-11.5 4.5L76 48l-4.5-11.5L60 32l11.5-4.5Z" fill="#F97316"/>
+    <circle cx="82" cy="79" r="5" fill="#F97316"/>
   </g>
-  <text x="480" y="825" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="104" font-weight="800" letter-spacing="-5">
-    <tspan fill="#0B1B42">Shop </tspan><tspan fill="#087BFA">Nova</tspan>
-  </text>
+  <text x="128" y="69" fill="#14243D" font-family="Inter, Arial, sans-serif" font-size="54" font-weight="800" letter-spacing="-2">Shop<tspan fill="#1557C0">Nova</tspan></text>
+  <text x="131" y="93" fill="#607089" font-family="Inter, Arial, sans-serif" font-size="10" font-weight="700" letter-spacing="3.6">GOOD FINDS. BETTER EVERYDAY.</text>
 </svg>

@@ -1,3 +1,95 @@
 "use client";
-import Image from "next/image"; import Link from "next/link"; import { Minus,Plus,ShoppingBag,Trash2,ArrowRight,ShieldCheck } from "lucide-react"; import { useCartStore } from "@/store/cart-store"; import { formatPrice } from "@/lib/catalog"; import { Button } from "@/components/ui/button";
-export function CartView(){const items=useCartStore(s=>s.items);const setQuantity=useCartStore(s=>s.setQuantity);const remove=useCartStore(s=>s.remove);const subtotal=useCartStore(s=>s.subtotal());if(!items.length)return <div className="container-shell py-20 text-center"><div className="mx-auto flex h-20 w-20 items-center justify-center rounded-3xl bg-brand-50 text-brand-600"><ShoppingBag size={31}/></div><h1 className="mt-6 text-2xl font-black text-slate-950">Your bag is taking a breather.</h1><p className="mx-auto mt-2 max-w-sm text-sm leading-6 text-slate-500">Find something thoughtful for your everyday.</p><Link href="/products"><Button className="mt-6">Explore the collection <ArrowRight size={16}/></Button></Link></div>;return <div className="container-shell py-9"><p className="eyebrow">Your selection</p><h1 className="mt-2 text-3xl font-black text-slate-950">Shopping bag <span className="text-lg text-slate-400">({items.length})</span></h1><div className="mt-8 grid gap-8 lg:grid-cols-[1fr_360px]"><div className="space-y-3">{items.map(({product,quantity})=><div key={product.id} className="flex gap-4 rounded-2xl border border-slate-100 bg-white p-3 shadow-card"><Link href={`/product/${product.slug}`} className="relative h-28 w-28 shrink-0 overflow-hidden rounded-xl bg-slate-100"><Image src={product.image} alt={product.title} fill sizes="112px" className="object-cover"/></Link><div className="flex min-w-0 flex-1 flex-col justify-between"><div><p className="text-[10px] font-bold uppercase tracking-widest text-slate-400">{product.brand}</p><Link href={`/product/${product.slug}`} className="mt-1 line-clamp-2 text-sm font-bold text-slate-900">{product.title}</Link></div><div className="flex flex-wrap items-center justify-between gap-3"><div className="flex h-8 items-center rounded-lg border"><button onClick={()=>setQuantity(product.id,quantity-1)} className="px-2.5"><Minus size={12}/></button><span className="w-7 text-center text-xs font-bold">{quantity}</span><button onClick={()=>setQuantity(product.id,quantity+1)} className="px-2.5"><Plus size={12}/></button></div><div className="flex items-center gap-3"><b>{formatPrice(product.price*quantity)}</b><button onClick={()=>remove(product.id)} aria-label="Remove item"><Trash2 size={16}/></button></div></div></div></div>)}</div><aside className="h-fit rounded-2xl border bg-white p-6 shadow-card"><h2 className="text-lg font-bold">Order summary</h2><div className="mt-5 flex justify-between text-sm"><span className="text-slate-500">Subtotal</span><b>{formatPrice(subtotal)}</b></div><div className="mt-3 flex justify-between text-sm"><span className="text-slate-500">Delivery</span><b>{subtotal>=999?"Free":formatPrice(49)}</b></div><div className="mt-4 flex justify-between border-t pt-4"><b>Total</b><b>{formatPrice(subtotal+(subtotal>=999?0:49))}</b></div><Link href="/checkout"><Button className="mt-6 w-full">Continue to checkout <ArrowRight size={16}/></Button></Link><p className="mt-4 flex items-center justify-center gap-2 text-[11px] text-slate-400"><ShieldCheck size={14}/> Secure checkout</p></aside></div></div>;}
+
+import Image from "next/image";
+import Link from "next/link";
+import { Minus, Plus, ShoppingBag, Trash2, ArrowUpRight, ShieldCheck, Truck } from "lucide-react";
+import { useCartStore } from "@/store/cart-store";
+import { formatPrice } from "@/lib/catalog";
+import { Button } from "@/components/ui/button";
+
+export function CartView() {
+  const items = useCartStore((state) => state.items);
+  const setQuantity = useCartStore((state) => state.setQuantity);
+  const remove = useCartStore((state) => state.remove);
+  const subtotal = useCartStore((state) => state.subtotal());
+  const remainingForDelivery = Math.max(0, 999 - subtotal);
+  const delivery = subtotal >= 999 ? 0 : 49;
+  const total = subtotal + delivery;
+
+  if (!items.length) {
+    return (
+      <div className="container-shell py-20 sm:py-28">
+        <div className="mx-auto max-w-xl text-center">
+          <div className="mx-auto flex h-14 w-14 items-center justify-center border border-[#DCE4F0] text-[#1557C0]"><ShoppingBag size={22} strokeWidth={1.3} /></div>
+          <p className="eyebrow mt-7">Your selection</p>
+          <h1 className="font-editorial mt-3 text-3xl font-normal tracking-tight text-[#14243D] sm:text-4xl">Your bag is waiting.</h1>
+          <p className="mx-auto mt-3 max-w-sm text-sm leading-7 text-[#607089]">There is nothing in your bag just yet. Take a look around and find something that belongs in your everyday.</p>
+          <Link href="/products" className="mt-8 inline-flex h-11 items-center gap-4 bg-[#1557C0] px-5 text-[10px] font-bold uppercase tracking-[.15em] text-white transition hover:bg-[#0B367D]">Explore the collection <ArrowUpRight size={15} /></Link>
+        </div>
+      </div>
+    );
+  }
+
+  return (
+    <div className="container-shell py-8 sm:py-12">
+      <div className="mb-8 border-b border-[#DCE4F0] pb-6">
+        <p className="eyebrow">Your selection / {items.length} {items.length === 1 ? "item" : "items"}</p>
+        <h1 className="font-editorial mt-3 text-3xl font-normal tracking-tight text-[#14243D] sm:text-4xl">Your shopping bag.</h1>
+      </div>
+      <div className="grid gap-10 lg:grid-cols-[1fr_340px] lg:gap-16">
+        <div>
+          <div className="hidden grid-cols-[1fr_100px_110px] border-b border-[#DCE4F0] pb-3 text-[9px] font-bold uppercase tracking-[.16em] text-[#8391A7] sm:grid">
+            <span>Product</span><span className="text-center">Quantity</span><span className="text-right">Total</span>
+          </div>
+          <div className="divide-y divide-[#E4EAF3]">
+            {items.map(({ product, quantity }) => (
+              <div key={product.id} className="grid grid-cols-[84px_1fr] gap-4 py-5 sm:grid-cols-[104px_1fr_100px_110px] sm:items-center sm:gap-5">
+                <Link href={"/product/" + product.slug} className="relative aspect-[4/5] w-[84px] overflow-hidden bg-[#EFF4FB] sm:w-[104px]">
+                  <Image src={product.image} alt={product.title} fill sizes="104px" className="object-cover" />
+                </Link>
+                <div className="min-w-0">
+                  <p className="text-[9px] font-semibold uppercase tracking-[.15em] text-[#8391A7]">{product.brand}</p>
+                  <Link href={"/product/" + product.slug} className="font-editorial mt-1 block text-base font-normal leading-6 text-[#14243D] hover:text-[#1557C0]">{product.title}</Link>
+                  <p className="mt-2 text-xs font-semibold text-[#4d5146]">{formatPrice(product.price)}</p>
+                  <button type="button" onClick={() => remove(product.id)} className="mt-3 inline-flex items-center gap-1.5 text-[9px] font-bold uppercase tracking-[.12em] text-[#92938a] transition hover:text-[#8a4f48]"><Trash2 size={12} /> Remove</button>
+                </div>
+                <div className="col-start-2 row-start-2 flex h-9 w-fit items-center border border-[#DCE4F0] sm:col-start-3 sm:row-start-1 sm:justify-self-center">
+                  <button type="button" onClick={() => setQuantity(product.id, quantity - 1)} aria-label={"Decrease quantity of " + product.title} className="px-2.5 text-[#607089] hover:text-[#14243D]"><Minus size={12} /></button>
+                  <span className="w-7 text-center text-xs tabular-nums text-[#34382f]">{quantity}</span>
+                  <button type="button" onClick={() => setQuantity(product.id, quantity + 1)} aria-label={"Increase quantity of " + product.title} className="px-2.5 text-[#607089] hover:text-[#14243D]"><Plus size={12} /></button>
+                </div>
+                <b className="col-start-2 row-start-2 self-center justify-self-end text-xs font-semibold text-[#14243D] sm:col-start-4 sm:row-start-1">{formatPrice(product.price * quantity)}</b>
+              </div>
+            ))}
+          </div>
+          <div className="mt-6 border-t border-[#DCE4F0] pt-5">
+            <Link href="/products" className="inline-flex items-center gap-2 text-[10px] font-bold uppercase tracking-[.13em] text-[#1557C0] hover:text-[#14243D]"><ArrowUpRight size={14} /> Continue browsing</Link>
+          </div>
+        </div>
+
+        <aside className="h-fit bg-[#EFF4FB] p-5 sm:p-6 lg:sticky lg:top-36">
+          <p className="eyebrow">A quick summary</p>
+          <h2 className="font-editorial mt-2 text-2xl font-normal text-[#14243D]">Order summary</h2>
+          {remainingForDelivery > 0 ? (
+            <div className="mt-5">
+              <p className="text-xs leading-5 text-[#607089]">You are {formatPrice(remainingForDelivery)} away from complimentary delivery.</p>
+              <div className="mt-3 h-[3px] bg-[#DCE4F0]"><div className="h-full bg-[#1557C0]" style={{ width: Math.min(100, (subtotal / 999) * 100) + "%" }} /></div>
+            </div>
+          ) : (
+            <p className="mt-5 text-xs text-[#1557C0]">Complimentary delivery unlocked.</p>
+          )}
+          <div className="mt-6 space-y-3 border-t border-[#DCE4F0] pt-5 text-xs">
+            <div className="flex justify-between text-[#607089]"><span>Subtotal</span><span className="font-semibold text-[#34382f]">{formatPrice(subtotal)}</span></div>
+            <div className="flex justify-between text-[#607089]"><span>Delivery</span><span className="font-semibold text-[#34382f]">{delivery === 0 ? "Complimentary" : formatPrice(delivery)}</span></div>
+          </div>
+          <div className="mt-5 flex justify-between border-t border-[#DCE4F0] pt-5 text-sm"><span className="font-semibold text-[#34382f]">Total</span><b className="text-base font-semibold text-[#14243D]">{formatPrice(total)}</b></div>
+          <Link href="/checkout" className="mt-6 block"><Button className="h-12 w-full rounded-xl text-[10px] font-bold uppercase tracking-[.15em]">Continue to checkout <ArrowUpRight size={15} /></Button></Link>
+          <div className="mt-5 space-y-2 border-t border-[#DCE4F0] pt-4 text-[10px] text-[#607089]">
+            <p className="flex items-center gap-2"><ShieldCheck size={13} className="text-[#1557C0]" /> Secure checkout</p>
+            <p className="flex items-center gap-2"><Truck size={13} className="text-[#1557C0]" /> Delivery updates after dispatch</p>
+          </div>
+        </aside>
+      </div>
+    </div>
+  );
+}
