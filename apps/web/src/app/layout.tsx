@@ -5,10 +5,10 @@ import { Providers } from "@/components/providers";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: { default: "Shop Nova — A considered marketplace", template: "%s | Shop Nova" },
-  description: "A thoughtful mix of useful technology, personal style and objects for everyday living.",
+  title: { default: "Shop Nova | Good finds. Better everyday.", template: "%s | Shop Nova" },
+  description: "Discover everyday essentials across electronics, fashion, home and beauty. Find useful upgrades and thoughtful picks at Shop Nova.",
   metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || (process.env.VERCEL_URL ? "https://" + process.env.VERCEL_URL : "https://shop-nova.vercel.app")),
-  openGraph: { title: "Shop Nova — A considered marketplace", description: "Useful things, thoughtful details and everyday favourites.", type: "website", siteName: "Shop Nova" },
+  openGraph: { title: "Shop Nova — A considered marketplace", description: "Shop smart everyday essentials, useful upgrades and customer favourites.", type: "website", siteName: "Shop Nova" },
   icons: { icon: "/brand/shop-nova-logo.svg", shortcut: "/brand/shop-nova-logo.svg" },
   robots: { index: true, follow: true }
 };

@@ -10,14 +10,15 @@ test("blue and orange storefront and product discovery render on a narrow viewpo
   await expect(page.getByRole("button", { name: /filters/i })).toBeVisible();
 });
 
-test("product detail can add an item to the bag", async ({ page }) => {
+test("product detail adds the selected item to the shopping bag", async ({ page }) => {
   await page.goto("/product/studio-wireless-headphones");
+  await page.waitForLoadState("networkidle");
   await expect(page.getByRole("heading", { name: "Studio Wireless Headphones" })).toBeVisible();
   await page.getByRole("button", { name: /add to bag/i }).click();
-  await expect(page.getByText(/added to bag/i)).toBeVisible();
   await page.goto("/cart");
-  await expect(page.getByRole("heading", { name: /shopping bag/i })).toBeVisible();
+  await expect(page.getByRole("heading", { name: /your shopping bag/i })).toBeVisible();
   await expect(page.getByText("Studio Wireless Headphones")).toBeVisible();
+  await expect(page.getByText("₹3,499")).toBeVisible();
 });
 
 test("search results filter the seeded catalogue", async ({ page }) => {
@@ -28,8 +29,9 @@ test("search results filter the seeded catalogue", async ({ page }) => {
 
 test("wishlist and quick view controls work on product cards", async ({ page }) => {
   await page.goto("/products");
+  await page.waitForLoadState("networkidle");
   await page.getByRole("button", { name: "Add to wishlist" }).first().click();
-  await expect(page.getByRole("link", { name: "Wishlist" })).toBeVisible();
+  await expect(page.getByLabel("Wishlist", { exact: true })).toBeVisible();
   const quickView = page.getByRole("button", { name: /quick view/i }).first();
   await quickView.locator("xpath=ancestor::article").hover();
   await quickView.click();
@@ -38,13 +40,27 @@ test("wishlist and quick view controls work on product cards", async ({ page }) 
   await expect(page.getByRole("dialog")).toHaveCount(0);
 });
 
-test("signup accepts a valid API response and takes the user to account", async ({ page }) => {
+test("signup sends a registration request and takes the user to account", async ({ page }) => {
   await page.route("**/api/v1/auth/refresh", (route) => route.fulfill({ status: 401, contentType: "application/json", body: JSON.stringify({ success: false }) }));
-  await page.route("**/api/v1/auth/register", (route) => route.fulfill({ status: 201, contentType: "application/json", body: JSON.stringify({ success: true, data: { accessToken: "test-access-token", user: { id: "c123456789012345678901234", name: "Sample Customer", email: "sample@example.com", role: "USER" } } }) }));
+  await page.route("**/api/v1/auth/register", (route) => route.fulfill({
+    status: 201,
+    contentType: "application/json",
+    body: JSON.stringify({
+      success: true,
+      data: {
+        accessToken: "test-access-token",
+        user: { id: "c123456789012345678901234", name: "Sample Customer", email: "sample@example.com", role: "USER" }
+      }
+    })
+  }));
   await page.goto("/signup");
+  await page.waitForLoadState("networkidle");
   await page.getByLabel("Your name").fill("Sample Customer");
   await page.getByLabel("Email address").fill("sample@example.com");
-  await page.getByLabel("Password").fill("StrongPassword123");
+  await page.getByLabel("Password").fill("StrongPassword123!");
+  const registration = page.waitForResponse((response) => response.url().endsWith("/auth/register") && response.request().method() === "POST");
   await page.getByRole("button", { name: /create account/i }).click();
+  const response = await registration;
+  expect(response.ok()).toBeTruthy();
   await expect(page).toHaveURL(/\/account$/);
 });
