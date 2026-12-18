@@ -97,3 +97,19 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
     transition-duration: .01ms !important;
   }
 }
+
+/* Keep the editorial surfaces legible when the optional dark theme is enabled. */
+.dark [class*="text-[#20241d]"],
+.dark [class*="text-[#34382f]"],
+.dark [class*="text-[#3f433a]"],
+.dark [class*="text-[#4f5148]"],
+.dark [class*="text-[#454a3d]"] { color: #f3f1e9 !important; }
+.dark [class*="text-[#77796f]"],
+.dark [class*="text-[#686b61]"],
+.dark [class*="text-[#85867d]"],
+.dark [class*="text-[#8b8c82]"],
+.dark [class*="text-[#96968c]"] { color: #aaa99e !important; }
+.dark [class*="border-[#e7e5dd]"],
+.dark [class*="border-[#deddd5]"],
+.dark [class*="border-[#e2e0d7]"] { border-color: #343b30 !important; }
+.dark [class*="bg-[#eeede7]"] { background-color: #2a3027 !important; }

@@ -82,7 +82,7 @@ export function Header() {
         <div className="container-shell flex min-h-[68px] items-center gap-3 md:min-h-[82px] md:gap-7">
           <button type="button" className="p-2 text-[#52564c] hover:text-[#20241d] md:hidden" onClick={() => setMenuOpen(!menuOpen)} aria-label="Toggle navigation">{menuOpen ? <X size={20} strokeWidth={1.5} /> : <Menu size={20} strokeWidth={1.5} />}</button>
           <Link href="/" className="flex shrink-0 items-center" aria-label="Shop Nova home">
-            <Image src="/brand/shop-nova-logo.svg" alt="Shop Nova" width={190} height={42} priority className="h-auto w-[142px] object-contain sm:w-[166px] md:w-[190px]" />
+            <Image src="/brand/shop-nova-logo.svg" alt="Shop Nova" width={190} height={42} priority className="h-auto w-[142px] object-contain sm:w-[166px] md:w-[190px] dark:brightness-0 dark:invert" />
           </Link>
           <div className="hidden max-w-[420px] flex-1 md:flex">{searchForm}</div>
           <nav className="ml-auto flex shrink-0 items-center gap-0.5 sm:gap-2">
